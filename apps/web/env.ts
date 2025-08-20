@@ -1,23 +1,19 @@
-import { keys as cms } from '@repo/cms/keys';
-import { keys as email } from '@repo/email/keys';
-import { keys as flags } from '@repo/feature-flags/keys';
-import { keys as core } from '@repo/next-config/keys';
-import { keys as observability } from '@repo/observability/keys';
-import { keys as rateLimit } from '@repo/rate-limit/keys';
-import { keys as security } from '@repo/security/keys';
 import { createEnv } from '@t3-oss/env-nextjs';
+import { z } from 'zod';
 
 export const env = createEnv({
-  extends: [
-    cms(),
-    core(),
-    email(),
-    observability(),
-    flags(),
-    security(),
-    rateLimit(),
-  ],
-  server: {},
-  client: {},
-  runtimeEnv: {},
+  server: {
+    // Server-only env vars
+    BASEHUB_TOKEN: z.string().optional(),
+  },
+
+  client: {
+    // Client-exposed env vars MUST start with NEXT_PUBLIC_
+    NEXT_PUBLIC_APP_URL: z.string().url(),
+  },
+
+  runtimeEnv: {
+    BASEHUB_TOKEN: process.env.BASEHUB_TOKEN,
+    NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
+  },
 });

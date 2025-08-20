@@ -1,1 +1,7 @@
-export { default } from '@repo/design-system/postcss.config.mjs';
+/** @type {import('postcss-load-config').Config} */
+module.exports = {
+    plugins: {
+        '@tailwindcss/postcss': {},
+        autoprefixer: {},
+    },
+}

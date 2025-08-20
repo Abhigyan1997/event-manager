@@ -8,14 +8,24 @@ type AnalyticsProviderProps = {
   readonly children: ReactNode;
 };
 
-const { NEXT_PUBLIC_GA_MEASUREMENT_ID } = keys();
+const {
+  NEXT_PUBLIC_GA_MEASUREMENT_ID,
+  NEXT_PUBLIC_POSTHOG_KEY,
+  NEXT_PUBLIC_POSTHOG_HOST,
+} = keys();
 
 export const AnalyticsProvider = ({ children }: AnalyticsProviderProps) => (
-  <PostHogProvider>
-    {children}
+  <>
+    {NEXT_PUBLIC_POSTHOG_KEY && NEXT_PUBLIC_POSTHOG_HOST ? (
+      <PostHogProvider>{children}</PostHogProvider>
+    ) : (
+      children
+    )}
+
     <VercelAnalytics />
+
     {NEXT_PUBLIC_GA_MEASUREMENT_ID && (
       <GoogleAnalytics gaId={NEXT_PUBLIC_GA_MEASUREMENT_ID} />
     )}
-  </PostHogProvider>
+  </>
 );
